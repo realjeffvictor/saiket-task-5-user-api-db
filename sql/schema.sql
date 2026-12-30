@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(80) NOT NULL CHECK (char_length(btrim(name)) >= 2),
+  email VARCHAR(120) NOT NULL UNIQUE,
+  age INTEGER NOT NULL CHECK (age BETWEEN 1 AND 120),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_email_lower ON users (LOWER(email));
